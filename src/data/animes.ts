@@ -1,38 +1,6 @@
-export type Genre =
-  | "დრამა"
-  | "მისტერი"
-  | "ჰორორი"
-  | "ანიმაცია"
-  | "ფანტაზია"
-  | "კომედია"
-  | "კრიმინალური"
-  | "ექშენი";
+import type { AnimeItem, Genre, LanguageOption } from "@/types/anime";
 
-export type LanguageOption = "ქართული" | "იაპონური (სუბ)" | "ინგლისური";
-
-export interface Episode {
-  number: number;
-  title: string;
-  duration: string;
-}
-
-export interface AnimeItem {
-  id: string;
-  slug: string;
-  title: string;
-  originalTitle: string;
-  poster: string;
-  imdb: number;
-  year: number;
-  episodesCount: number;
-  status: "მიმდინარე" | "დასრულებული" | "მალე";
-  genres: Genre[];
-  languages: LanguageOption[];
-  category: ("new" | "rewatch" | "top" | "soon")[];
-  synopsis: string;
-  studio: string;
-  episodes: Episode[];
-}
+export type { AnimeItem, Genre, LanguageOption, Episode } from "@/types/anime";
 
 export const ALL_GENRES: Genre[] = [
   "დრამა",

@@ -1,16 +1,16 @@
 # TITLE ANIME — ანიმეების საიტი (Next.js)
 
-ანიმეების საიტის პირველი Next.js მონახაზი, აწყობილი Figma-ს Dark Mode და Light Mode დიზაინების მიხედვით.
+მოდულური **Next.js (App Router)** პროექტი Figma-ს Dark Mode და Light Mode დიზაინებით, `next-intl` ინტერნაციონალიზაციით (`/ka`, `/en`), `shadcn/ui` კომპონენტებით, Zod ვალიდაციით, დაცული როუტებით (Protected Routes) და სერვერული API/Services არქიტექტურით.
 
 ## ცოცხალი დემო
-- **Cloudflare Pages:** https://animes-site.pages.dev
+- **Cloudflare Workers (SSR + API):** https://animes-site.demurigegia0.workers.dev
+- **დემო შესვლა:** `demo@animehub.ge` / `demo1234` (OTP რეგისტრაციის დემო კოდი: `123456`)
 
-## ფუნქციონალი
-- **Dark Mode & Light Mode** (Figma-ს ორივე ვერსიის ზუსტი განხორციელება, თემის შენახვა `localStorage`-ში)
-- **ძებნა** 4-ქარდიანი ვიზუალური პოპოვერით
-- **ჟანრისა და ენის ფილტრები** ცოცხალი ფილტრაციით
-- **კარუსელები**: `ახალი`, `განმეორებით`, `მაღალ რეიტინგული` (IMDB ბეჯებით), `მალე დაემატება`
-- **ანიმეს ყურების გვერდი** (`/anime/[slug]`): ფლეიერის ინტერფეისი, ეპიზოდების არჩევა, გახმოვანების/სუბტიტრების გადამრთველი და მსგავსი ანიმეები
+## არქიტექტურა და ფუნქციონალი
+- **UI & თემები:** Tailwind CSS `@theme` ცვლადები, Dark & Light Mode, `shadcn/ui` პრიმიტივები (`src/shared/ui/`), ფიქსირებული ზომის გასაშლელი ნავიგაცია (`≡` ↔ `⏏`)
+- **ინტერნაციონალიზაცია (`next-intl`):** `/ka/...` და `/en/...` როუტები, `messages/ka.json` და `messages/en.json` (`snake_case` გასაღებებით)
+- **Protected Routes & Auth:** `src/proxy.ts` + `src/middleware.ts`, ხელმოწერილი HTTP-only სესიის ქუქი (`src/server/auth/session.ts`), Login + Register + 6-ნიშნა `InputOTP`
+- **სერვერული ფენები:** თხელი `src/app/api/` როუტები, `src/server/services/`, `src/server/db/`, `src/shared/lib/errors.ts`, Zod სქემები (`src/shared/lib/validations.ts`, `src/server/auth/schemas.ts`)
 
 ## გაშვება ლოკალურად
 
@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-## Cloudflare Pages-ზე ატვირთვა
+## Cloudflare Workers-ზე ატვირთვა
 
 ```bash
 npm run deploy

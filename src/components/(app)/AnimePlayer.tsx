@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import {
   Play,
   Pause,
@@ -15,14 +15,26 @@ import {
   Check,
   Languages,
 } from "lucide-react";
-import { AnimeItem, LanguageOption } from "@/data/animes";
+import { Link } from "@/i18n/navigation";
+import { formatImdbRating } from "@/shared/helpers/format";
+import { Button } from "@/shared/ui/button";
+import { Badge } from "@/shared/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/shared/ui/select";
+import type { AnimeItem, LanguageOption } from "@/types/anime";
 
 interface AnimePlayerProps {
   anime: AnimeItem;
   related: AnimeItem[];
 }
 
-export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
+export function AnimePlayer({ anime, related }: AnimePlayerProps) {
+  const t = useTranslations("player");
   const [selectedEp, setSelectedEp] = useState(anime.episodes[0]);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -34,20 +46,17 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
 
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-6 sm:px-8">
-      {/* Back breadcrumb */}
-      <Link
-        href="/"
-        className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        მთავარ გვერდზე დაბრუნება
-      </Link>
+      <Button asChild variant="outline" size="sm" className="mb-5">
+        <Link href="/">
+          <ArrowLeft className="h-3.5 w-3.5" />
+          {t("back_to_home")}
+        </Link>
+      </Button>
 
       <div className="grid grid-cols-1 gap-7 lg:grid-cols-12">
         {/* Left: Video Player + Info */}
         <div className="lg:col-span-8">
-          {/* Interactive Mock Anime Player */}
-          <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-white/15 bg-black shadow-2xl">
+          <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-black shadow-2xl">
             <img
               src={anime.poster}
               alt={anime.title}
@@ -56,27 +65,25 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
               }`}
             />
 
-            {/* Top Player Header */}
             <div className="absolute left-0 right-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent p-4">
               <div>
-                <span className="rounded-full bg-rose-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
-                  ეპიზოდი {selectedEp.number}
-                </span>
+                <Badge variant="default" className="text-[10px]">
+                  {t("episode_badge", { number: selectedEp.number })}
+                </Badge>
                 <h1 className="mt-1 text-sm font-bold text-white sm:text-base">
                   {anime.title} — {selectedEp.title}
                 </h1>
               </div>
-              <span className="rounded-full border border-white/20 bg-black/60 px-3 py-1 text-[11px] font-semibold text-zinc-200 backdrop-blur-xs">
+              <Badge variant="dark">
                 {activeLang} · {quality}
-              </span>
+              </Badge>
             </div>
 
-            {/* Center Play/Pause Button */}
             <button
               type="button"
               onClick={() => setIsPlaying((p) => !p)}
-              aria-label={isPlaying ? "პაუზა" : "ჩართვა"}
-              className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/65 text-white shadow-2xl backdrop-blur-sm transition hover:scale-110 hover:bg-rose-600/90"
+              aria-label={isPlaying ? t("pause_action") : t("play_action")}
+              className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/65 text-white shadow-2xl backdrop-blur-sm transition hover:scale-110 hover:bg-[var(--accent-primary)]"
             >
               {isPlaying ? (
                 <Pause className="h-7 w-7 fill-white" />
@@ -85,31 +92,28 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
               )}
             </button>
 
-            {/* Playing demo notice */}
             {isPlaying && (
               <div className="absolute bottom-16 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/75 px-4 py-1 text-[11px] text-zinc-200 backdrop-blur-md">
-                დემო ფლეიერი — შემდეგ ეტაპზე მივაბამთ რეალურ ვიდეო სტრიმს (HLS / MP4)
+                {t("demo_stream_notice")}
               </div>
             )}
 
-            {/* Bottom Controls */}
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 pb-3.5 pt-8">
-              {/* Scrubber */}
               <input
                 type="range"
                 min={0}
                 max={100}
                 value={progress}
                 onChange={(e) => setProgress(Number(e.target.value))}
-                aria-label="დროის ზოლი"
-                className="mb-2.5 h-1.5 w-full cursor-pointer accent-rose-500"
+                aria-label="Progress"
+                className="mb-2.5 h-1.5 w-full cursor-pointer accent-[var(--accent-primary)]"
               />
               <div className="flex items-center justify-between text-xs text-white">
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={() => setIsPlaying((p) => !p)}
-                    className="hover:text-rose-400"
+                    className="hover:opacity-80"
                   >
                     {isPlaying ? (
                       <Pause className="h-4.5 w-4.5" />
@@ -120,7 +124,7 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
                   <button
                     type="button"
                     onClick={() => setIsMuted((m) => !m)}
-                    className="hover:text-rose-400"
+                    className="hover:opacity-80"
                   >
                     {isMuted ? (
                       <VolumeX className="h-4.5 w-4.5" />
@@ -134,42 +138,42 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setQuality((q) => (q === "1080p" ? "720p" : "1080p"))
-                    }
-                    className="rounded bg-white/15 px-2 py-0.5 text-[10px] font-bold hover:bg-white/25"
+                  <Select
+                    value={quality}
+                    onValueChange={(v) => setQuality(v as "1080p" | "720p")}
                   >
-                    {quality}
-                  </button>
+                    <SelectTrigger className="h-7 border-white/25 bg-black/50 px-2.5 text-[10px] text-white">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="1080p">1080p HD</SelectItem>
+                      <SelectItem value="720p">720p</SelectItem>
+                    </SelectContent>
+                  </Select>
                   <Maximize className="h-4 w-4 text-zinc-300" />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Language / Audio Track Selector */}
+          {/* Language Track Selector */}
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
             <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]">
-              <Languages className="h-4 w-4 text-sky-400" />
-              <span>გახმოვანება / სუბტიტრები:</span>
+              <Languages className="h-4 w-4 text-[var(--accent-primary)]" />
+              <span>{t("dub_and_subs")}</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {anime.languages.map((lang) => (
-                <button
+                <Button
                   key={lang}
                   type="button"
+                  size="sm"
+                  variant={activeLang === lang ? "default" : "secondary"}
                   onClick={() => setActiveLang(lang)}
-                  className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                    activeLang === lang
-                      ? "bg-[#4f86c6] text-white"
-                      : "bg-[var(--bg-surface)] text-[var(--text-primary)] hover:opacity-85"
-                  }`}
                 >
                   {activeLang === lang && <Check className="h-3 w-3" />}
                   {lang}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -182,28 +186,26 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
                   {anime.title}
                 </h2>
                 <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                  {anime.originalTitle} · სტუდია {anime.studio} · {anime.year}
+                  {anime.originalTitle} · {t("studio_prefix")} {anime.studio} ·{" "}
+                  {anime.year}
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="flex items-center gap-1 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-400">
+                <Badge variant="amber" className="px-3 py-1 text-xs">
                   <Star className="h-3.5 w-3.5 fill-amber-400" />
-                  IMDB {anime.imdb.toFixed(1)}
-                </span>
-                <span className="rounded-full bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)]">
+                  {formatImdbRating(anime.imdb)}
+                </Badge>
+                <Badge variant="secondary" className="px-3 py-1 text-xs">
                   {anime.status}
-                </span>
+                </Badge>
               </div>
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2">
               {anime.genres.map((g) => (
-                <span
-                  key={g}
-                  className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-primary)]"
-                >
+                <Badge key={g} variant="secondary" className="px-3 py-1 text-xs">
                   {g}
-                </span>
+                </Badge>
               ))}
             </div>
 
@@ -213,16 +215,16 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
           </div>
         </div>
 
-        {/* Right: Episodes List */}
+        {/* Right: Episodes List + Related */}
         <div className="lg:col-span-4">
           <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-base font-bold text-[var(--text-primary)]">
-                <Film className="h-4.5 w-4.5 text-rose-400" />
-                ეპიზოდები
+                <Film className="h-4.5 w-4.5 text-[var(--accent-primary)]" />
+                {t("episodes_heading")}
               </h3>
               <span className="text-xs text-[var(--text-secondary)]">
-                სულ {anime.episodesCount} სერია
+                {t("total_episodes", { count: anime.episodesCount })}
               </span>
             </div>
 
@@ -240,7 +242,7 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
                     }}
                     className={`flex w-full items-center justify-between rounded-2xl border p-3 text-left transition ${
                       active
-                        ? "border-[#4f86c6] bg-[#4f86c6]/15 text-[var(--text-primary)]"
+                        ? "border-[var(--accent-primary)] bg-[var(--accent-primary)]/15 text-[var(--text-primary)]"
                         : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                     }`}
                   >
@@ -248,7 +250,7 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${
                           active
-                            ? "bg-[#4f86c6] text-white"
+                            ? "bg-[var(--accent-primary)] text-white"
                             : "bg-black/20 text-[var(--text-primary)]"
                         }`}
                       >
@@ -258,7 +260,7 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
                         <p className="truncate text-xs font-semibold">
                           {ep.title}
                         </p>
-                        <p className="mt-0.5 flex items-center gap-1 text-[10px] text-zinc-400">
+                        <p className="mt-0.5 flex items-center gap-1 text-[10px] text-[var(--text-secondary)]">
                           <Clock className="h-2.5 w-2.5" />
                           {ep.duration}
                         </p>
@@ -266,7 +268,9 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
                     </div>
                     <Play
                       className={`h-4 w-4 shrink-0 ${
-                        active ? "fill-rose-400 text-rose-400" : "text-zinc-400"
+                        active
+                          ? "fill-[var(--accent-primary)] text-[var(--accent-primary)]"
+                          : "text-zinc-400"
                       }`}
                     />
                   </button>
@@ -275,17 +279,16 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
             </div>
           </div>
 
-          {/* Related Animes */}
           <div className="mt-5 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5">
             <h3 className="mb-3.5 text-sm font-bold text-[var(--text-primary)]">
-              მსგავსი ანიმეები
+              {t("related_animes")}
             </h3>
             <div className="space-y-2.5">
               {related.map((item) => (
                 <Link
                   key={item.id}
                   href={`/anime/${item.slug}`}
-                  className="group flex items-center gap-3 rounded-xl p-1.5 transition hover:bg-white/5"
+                  className="group flex items-center gap-3 rounded-xl p-1.5 transition hover:bg-[var(--bg-surface)]"
                 >
                   <img
                     src={item.poster}
@@ -293,11 +296,11 @@ export default function AnimePlayer({ anime, related }: AnimePlayerProps) {
                     className="h-14 w-24 shrink-0 rounded-lg object-cover"
                   />
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-[var(--text-primary)] group-hover:text-rose-400">
+                    <p className="truncate text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
                       {item.title}
                     </p>
                     <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
-                      IMDB {item.imdb.toFixed(1)} · {item.year}
+                      {formatImdbRating(item.imdb)} · {item.year}
                     </p>
                   </div>
                 </Link>
