@@ -17,7 +17,7 @@ import type { AnimeItem } from "@/types/anime";
 import type { AuthUser } from "@/types/auth";
 
 interface HomeClientProps {
-  user: AuthUser;
+  user: AuthUser | null;
   animes: AnimeItem[];
 }
 

@@ -3,7 +3,7 @@
 import React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Moon, Sun } from "lucide-react";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useTheme } from "@/components/ThemeProvider";
 import { Button } from "@/shared/ui/button";
 import {
@@ -39,15 +39,16 @@ export function AuthLayoutShell({ children }: AuthLayoutShellProps) {
     <div className="flex min-h-screen flex-col justify-between px-4 py-6 sm:px-8">
       {/* Shared Auth Top Controls: Logo, Language Switcher (URL), Theme Toggle */}
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3">
-        <div
-          className={`figma-logo-stripes flex h-10 items-center justify-center rounded-lg border px-3.5 shadow-sm ${
+        <Link
+          href="/"
+          className={`figma-logo-stripes flex h-10 items-center justify-center rounded-lg border px-3.5 shadow-sm transition hover:scale-[1.03] ${
             isLight ? "border-zinc-300" : "border-white/15"
           }`}
         >
           <span className="figma-logo-text text-xl font-black tracking-wider">
             {tBrand("logo_text")}
           </span>
-        </div>
+        </Link>
 
         <div className="flex items-center gap-2.5">
           <Select value={locale} onValueChange={handleLocaleChange}>

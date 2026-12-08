@@ -9,6 +9,7 @@ import {
 const intlMiddleware = createMiddleware(routing);
 
 const AUTH_ROUTES = ["/login", "/register"];
+const PROTECTED_ROUTES = ["/profile"];
 
 function extractLocaleAndPath(pathname: string): {
   locale: string;
@@ -25,8 +26,8 @@ function extractLocaleAndPath(pathname: string): {
   return { locale: routing.defaultLocale, pathWithoutLocale: pathname };
 }
 
-function isAuthRoute(pathWithoutLocale: string): boolean {
-  return AUTH_ROUTES.some(
+function matchesPrefix(pathWithoutLocale: string, routes: string[]): boolean {
+  return routes.some(
     (route) =>
       pathWithoutLocale === route || pathWithoutLocale.startsWith(`${route}/`)
   );
@@ -38,14 +39,15 @@ export async function proxy(request: NextRequest) {
 
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
-  const authPage = isAuthRoute(pathWithoutLocale);
+  const isAuthPage = matchesPrefix(pathWithoutLocale, AUTH_ROUTES);
+  const isProtectedPage = matchesPrefix(pathWithoutLocale, PROTECTED_ROUTES);
 
-  if (!session && !authPage) {
+  if (!session && isProtectedPage) {
     const loginUrl = new URL(`/${locale}/login`, request.url);
     return NextResponse.redirect(loginUrl);
   }
 
-  if (session && authPage) {
+  if (session && isAuthPage) {
     const homeUrl = new URL(`/${locale}`, request.url);
     return NextResponse.redirect(homeUrl);
   }

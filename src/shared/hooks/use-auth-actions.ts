@@ -106,7 +106,7 @@ export function useAuthActions() {
     try {
       await fetch("/api/auth/logout", { method: "POST" });
       toast.success(tAuth("logout_success"));
-      router.push("/login");
+      router.push("/");
       router.refresh();
     } catch {
       toast.error(tErrors("internal_error"));

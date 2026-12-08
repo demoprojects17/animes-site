@@ -16,6 +16,7 @@ import {
   Play,
   Languages,
   Droplet,
+  LogIn,
   LogOut,
   ChevronDown,
   X,
@@ -33,7 +34,7 @@ import type { AuthUser } from "@/types/auth";
 import type { AppLocale } from "@/i18n/routing";
 
 interface NavbarProps {
-  user: AuthUser;
+  user: AuthUser | null;
   activeNav?: NavSection;
   onNavChange?: (nav: NavSection) => void;
   watchlistIds?: string[];
@@ -486,28 +487,61 @@ export function Navbar({
                     : "border-white/20 text-white"
                 }`}
               >
-                <div className="mb-0.5 truncate text-sm font-bold tracking-wide">
-                  {user.name}
-                </div>
-                <div className="mb-2.5 truncate text-[10px] opacity-75">
-                  {user.email}
-                </div>
+                {user ? (
+                  <>
+                    <div className="mb-0.5 truncate text-sm font-bold tracking-wide">
+                      {user.name}
+                    </div>
+                    <div className="mb-2.5 truncate text-[10px] opacity-75">
+                      {user.email}
+                    </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setProfileOpen(false);
-                    toast.info(tNav("coming_soon_toast"));
-                  }}
-                  className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-xs transition ${
-                    isLight
-                      ? "text-zinc-800 hover:bg-black/5"
-                      : "text-zinc-100 hover:bg-black/35"
-                  }`}
-                >
-                  <User className="h-3.5 w-3.5" />
-                  <span>{tNav("go_to_profile")}</span>
-                </button>
+                    <Link
+                      href="/profile"
+                      onClick={() => setProfileOpen(false)}
+                      className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-xs transition ${
+                        isLight
+                          ? "text-zinc-800 hover:bg-black/5"
+                          : "text-zinc-100 hover:bg-black/35"
+                      }`}
+                    >
+                      <User className="h-3.5 w-3.5" />
+                      <span>{tNav("go_to_profile")}</span>
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <div className="mb-2.5 text-sm font-bold tracking-wide">
+                      {tNav("guest_label")}
+                    </div>
+
+                    <Link
+                      href="/login"
+                      onClick={() => setProfileOpen(false)}
+                      className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-semibold transition ${
+                        isLight
+                          ? "text-zinc-900 hover:bg-black/5"
+                          : "text-white hover:bg-black/35"
+                      }`}
+                    >
+                      <LogIn className="h-3.5 w-3.5" />
+                      <span>{tNav("sign_in")}</span>
+                    </Link>
+
+                    <Link
+                      href="/register"
+                      onClick={() => setProfileOpen(false)}
+                      className={`mt-1 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-semibold transition ${
+                        isLight
+                          ? "text-[#4f86c6] hover:bg-black/5"
+                          : "text-rose-400 hover:bg-black/35"
+                      }`}
+                    >
+                      <UserPlus className="h-3.5 w-3.5" />
+                      <span>{tNav("register")}</span>
+                    </Link>
+                  </>
+                )}
 
                 <div
                   className={`my-2 h-px ${
@@ -553,27 +587,31 @@ export function Navbar({
                   </span>
                 </button>
 
-                <div
-                  className={`my-2 h-px ${
-                    isLight ? "bg-zinc-300" : "bg-white/25"
-                  }`}
-                />
+                {user && (
+                  <>
+                    <div
+                      className={`my-2 h-px ${
+                        isLight ? "bg-zinc-300" : "bg-white/25"
+                      }`}
+                    />
 
-                <button
-                  type="button"
-                  onClick={async () => {
-                    setProfileOpen(false);
-                    await logout();
-                  }}
-                  className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-semibold transition ${
-                    isLight
-                      ? "text-red-500 hover:bg-red-50"
-                      : "text-red-400 hover:bg-black/35 hover:text-red-300"
-                  }`}
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                  <span>{tNav("sign_out")}</span>
-                </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        setProfileOpen(false);
+                        await logout();
+                      }}
+                      className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-semibold transition ${
+                        isLight
+                          ? "text-red-500 hover:bg-red-50"
+                          : "text-red-400 hover:bg-black/35 hover:text-red-300"
+                      }`}
+                    >
+                      <LogOut className="h-3.5 w-3.5" />
+                      <span>{tNav("sign_out")}</span>
+                    </button>
+                  </>
+                )}
               </div>
             )}
           </div>
@@ -654,17 +692,38 @@ export function Navbar({
                 <Droplet className="h-4 w-4 text-[var(--accent-primary)]" />
                 {tNav("theme")}: {isLight ? tNav("theme_light") : tNav("theme_dark")}
               </button>
-              <button
-                type="button"
-                onClick={async () => {
-                  setDrawerOpen(false);
-                  await logout();
-                }}
-                className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 font-semibold text-red-500 hover:bg-red-500/10"
-              >
-                <LogOut className="h-4 w-4" />
-                {tNav("sign_out")}
-              </button>
+              {user ? (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setDrawerOpen(false);
+                    await logout();
+                  }}
+                  className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 font-semibold text-red-500 hover:bg-red-500/10"
+                >
+                  <LogOut className="h-4 w-4" />
+                  {tNav("sign_out")}
+                </button>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    onClick={() => setDrawerOpen(false)}
+                    className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
+                  >
+                    <LogIn className="h-4 w-4 text-[var(--accent-primary)]" />
+                    {tNav("sign_in")}
+                  </Link>
+                  <Link
+                    href="/register"
+                    onClick={() => setDrawerOpen(false)}
+                    className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-semibold text-[var(--accent-primary)] hover:bg-[var(--bg-surface)]"
+                  >
+                    <UserPlus className="h-4 w-4" />
+                    {tNav("register")}
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>
