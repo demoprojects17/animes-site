@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-page: #18181b;
+  --bg-elevated: #232327;
+  --bg-surface: #2a2a30;
+  --bg-pill: #101013;
+  --bg-dropdown: rgba(50, 51, 56, 0.96);
+  --bg-nav-strip: #4a4a4e;
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --carousel-fade: #18181b;
+  --carousel-fade-mid: rgba(24, 24, 27, 0.5);
+  --carousel-fade-edge: rgba(24, 24, 27, 0.08);
+  --arrow-bg: #1e293b;
+  --arrow-hover: #334155;
+  --arrow-border: rgba(255, 255, 255, 0.15);
+  --badge-notif-bg: #e11d48;
+  --checkbox-active-bg: #ffffff;
+  --checkbox-active-fg: #09090b;
+}
+
+[data-theme="light"] {
+  --bg-page: #fafafa;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f2f3f7;
+  --bg-pill: #ffffff;
+  --bg-dropdown: rgba(255, 255, 255, 0.97);
+  --bg-nav-strip: transparent;
+  --text-primary: #111114;
+  --text-secondary: #52525b;
+  --border-subtle: rgba(0, 0, 0, 0.14);
+  --border-strong: rgba(0, 0, 0, 0.28);
+  --carousel-fade: #fafafa;
+  --carousel-fade-mid: rgba(250, 250, 250, 0.72);
+  --carousel-fade-edge: rgba(250, 250, 250, 0.08);
+  --arrow-bg: #4f86c6;
+  --arrow-hover: #3d72b3;
+  --arrow-border: rgba(255, 255, 255, 0.35);
+  --badge-notif-bg: #4f86c6;
+  --checkbox-active-bg: #4f86c6;
+  --checkbox-active-fg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-georgian), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Figma diagonal striped pattern for Profile dropdown — Dark & Light */
+[data-theme="dark"] .figma-stripes-menu {
+  background: repeating-linear-gradient(
+    -55deg,
+    rgba(38, 38, 42, 0.96) 0px,
+    rgba(38, 38, 42, 0.96) 14px,
+    rgba(88, 88, 94, 0.92) 14px,
+    rgba(88, 88, 94, 0.92) 26px
+  );
+  backdrop-filter: blur(12px);
+}
+
+[data-theme="light"] .figma-stripes-menu {
+  background: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 255, 255, 0.97) 0px,
+    rgba(255, 255, 255, 0.97) 14px,
+    rgba(232, 234, 240, 0.95) 14px,
+    rgba(232, 234, 240, 0.95) 26px
+  );
+  backdrop-filter: blur(12px);
+}
+
+/* Figma diagonal striped pattern for TITLE logo badge — Dark & Light */
+[data-theme="dark"] .figma-logo-stripes {
+  background: repeating-linear-gradient(
+    -52deg,
+    #0e0e11 0px,
+    #0e0e11 7px,
+    #35353d 7px,
+    #35353d 12px
+  );
+}
+
+[data-theme="light"] .figma-logo-stripes {
+  background: repeating-linear-gradient(
+    -52deg,
+    #ffffff 0px,
+    #ffffff 6px,
+    #18181b 6px,
+    #18181b 10px
+  );
+}
+
+/* Glitchy anime text shadow matching Figma TITLE logo */
+[data-theme="dark"] .figma-logo-text {
+  color: #ffffff;
+  text-shadow:
+    -2px 0 0 rgba(239, 68, 68, 0.85),
+    2px 0 0 rgba(56, 189, 248, 0.85);
+}
+
+[data-theme="light"] .figma-logo-text {
+  color: #09090b;
+  -webkit-text-stroke: 0.7px rgba(255, 255, 255, 0.9);
+  text-shadow:
+    -1.5px 0 0 rgba(239, 68, 68, 0.85),
+    1.5px 0 0 rgba(56, 189, 248, 0.9),
+    0 0 8px rgba(255, 255, 255, 1);
+}
+
+/* Pure-CSS instant theme visibility (zero hydration flash) */
+[data-theme="dark"] .only-light {
+  display: none !important;
+}
+[data-theme="light"] .only-dark {
+  display: none !important;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

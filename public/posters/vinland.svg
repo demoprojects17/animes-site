@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="45%" stop-color="#1e3a5f"/>
+      <stop offset="78%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#000" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  
+      <path d="M0 320 L140 160 L290 310 L460 150 L620 290 L760 180 L800 230 L800 500 L0 500 Z" fill="#1e293b"/>
+      <path d="M140 160 L195 220 L145 210 L110 225 Z M460 150 L515 215 L465 200 L420 218 Z" fill="#e2e8f0" opacity="0.85"/>
+      <rect x="0" y="345" width="800" height="155" fill="#0f172a"/>
+      <path d="M250 375 Q400 415 550 375 L520 415 Q400 440 280 415 Z" fill="#7c2d12"/>
+      <path d="M250 375 Q235 335 262 325" stroke="#9a3412" stroke-width="8" fill="none"/>
+      <rect x="394" y="245" width="10" height="135" fill="#451a03"/>
+      <path d="M335 260 L465 260 L455 340 L345 340 Z" fill="#dc2626"/>
+      <rect x="382" y="260" width="36" height="80" fill="#f8fafc"/>
+    
+  <rect width="800" height="500" fill="url(#vignette)"/>
+  <text x="760" y="458" text-anchor="end" font-family="sans-serif" font-weight="900" font-size="62" fill="#ffffff" opacity="0.16" letter-spacing="6">北欧</text>
+  <text x="36" y="465" font-family="sans-serif" font-weight="700" font-size="18" fill="#38bdf8" opacity="0.85" letter-spacing="4">TRUE WARRIOR</text>
+</svg>

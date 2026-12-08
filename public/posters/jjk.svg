@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="45%" stop-color="#0f172a"/>
+      <stop offset="78%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#000" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  
+      <circle cx="400" cy="240" r="145" fill="none" stroke="#38bdf8" stroke-width="4" opacity="0.75"/>
+      <circle cx="400" cy="240" r="110" fill="#020617" stroke="#818cf8" stroke-width="3"/>
+      <circle cx="400" cy="240" r="78" fill="#0f172a" opacity="0.9"/>
+      <path d="M400 95 L400 385 M255 240 L545 240" stroke="#38bdf8" stroke-width="1.5" opacity="0.35"/>
+      <path d="M120 420 Q280 290 400 340 T690 260" fill="none" stroke="#a855f7" stroke-width="8" opacity="0.75"/>
+      <path d="M90 390 Q240 250 400 310 T710 210" fill="none" stroke="#38bdf8" stroke-width="5" opacity="0.9"/>
+      <rect x="0" y="400" width="800" height="100" fill="#020617" opacity="0.85"/>
+    
+  <rect width="800" height="500" fill="url(#vignette)"/>
+  <text x="760" y="458" text-anchor="end" font-family="sans-serif" font-weight="900" font-size="62" fill="#ffffff" opacity="0.16" letter-spacing="6">呪術</text>
+  <text x="36" y="465" font-family="sans-serif" font-weight="700" font-size="18" fill="#38bdf8" opacity="0.85" letter-spacing="4">INFINITE VOID</text>
+</svg>

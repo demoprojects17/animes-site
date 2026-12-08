@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0b0e"/>
+      <stop offset="45%" stop-color="#6b1d1d"/>
+      <stop offset="78%" stop-color="#d97736"/>
+      <stop offset="100%" stop-color="#f4c07a"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#000" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  
+      <circle cx="580" cy="140" r="78" fill="#fde68a" opacity="0.88"/>
+      <path d="M0 330 L90 250 L180 290 L310 210 L440 285 L590 230 L720 280 L800 240 L800 500 L0 500 Z" fill="#2c1517"/>
+      <rect x="0" y="340" width="800" height="160" fill="#1b0d0f"/>
+      <rect x="210" y="255" width="380" height="110" fill="#3a2324" stroke="#5c3536" stroke-width="3"/>
+      <g fill="#120708">
+        <rect x="240" y="275" width="22" height="90"/>
+        <rect x="295" y="275" width="22" height="90"/>
+        <rect x="350" y="275" width="22" height="90"/>
+        <rect x="440" y="275" width="22" height="90"/>
+        <rect x="505" y="275" width="22" height="90"/>
+      </g>
+      <path d="M350 255 Q400 135 450 255 Z" fill="#7f1d1d" opacity="0.85"/>
+      <circle cx="385" cy="198" r="5" fill="#fef08a"/>
+      <circle cx="415" cy="198" r="5" fill="#fef08a"/>
+      <path d="M120 120 L170 105 L155 128 Z M210 95 L255 86 L242 104 Z M640 110 L690 95 L674 118 Z" fill="#180a0c" opacity="0.7"/>
+    
+  <rect width="800" height="500" fill="url(#vignette)"/>
+  <text x="760" y="458" text-anchor="end" font-family="sans-serif" font-weight="900" font-size="62" fill="#ffffff" opacity="0.16" letter-spacing="6">進撃</text>
+  <text x="36" y="465" font-family="sans-serif" font-weight="700" font-size="18" fill="#ef4444" opacity="0.85" letter-spacing="4">WALL MARIA</text>
+</svg>

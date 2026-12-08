@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c0a1d"/>
+      <stop offset="45%" stop-color="#2d1438"/>
+      <stop offset="78%" stop-color="#9f1239"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#000" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  
+      <circle cx="620" cy="135" r="72" fill="#ffe4e6" opacity="0.92"/>
+      <path d="M0 370 Q200 300 400 360 T800 340 L800 500 L0 500 Z" fill="#170c21"/>
+      <path d="M235 390 L235 205 M375 390 L375 205 M190 212 L420 212 M210 245 L400 245" stroke="#be123c" stroke-width="16" stroke-linecap="round"/>
+      <path d="M80 440 Q260 320 460 390 T760 280" fill="none" stroke="#38bdf8" stroke-width="10" opacity="0.85"/>
+      <path d="M110 460 Q290 350 490 415 T780 315" fill="none" stroke="#bae6fd" stroke-width="4" opacity="0.9"/>
+      <circle cx="520" cy="280" r="6" fill="#fbcfe8"/><circle cx="480" cy="240" r="4" fill="#fbcfe8"/><circle cx="570" cy="310" r="5" fill="#fbcfe8"/>
+    
+  <rect width="800" height="500" fill="url(#vignette)"/>
+  <text x="760" y="458" text-anchor="end" font-family="sans-serif" font-weight="900" font-size="62" fill="#ffffff" opacity="0.16" letter-spacing="6">鬼滅</text>
+  <text x="36" y="465" font-family="sans-serif" font-weight="700" font-size="18" fill="#fb7185" opacity="0.85" letter-spacing="4">BREATH OF WATER</text>
+</svg>

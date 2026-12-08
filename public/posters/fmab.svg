@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c1208"/>
+      <stop offset="45%" stop-color="#451a03"/>
+      <stop offset="78%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#000" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  
+      <circle cx="400" cy="250" r="145" fill="none" stroke="#fbbf24" stroke-width="4"/>
+      <circle cx="400" cy="250" r="125" fill="none" stroke="#fde68a" stroke-width="2" stroke-dasharray="10 6"/>
+      <polygon points="400,115 517,318 283,318" fill="none" stroke="#fbbf24" stroke-width="4"/>
+      <polygon points="400,385 517,182 283,182" fill="none" stroke="#f59e0b" stroke-width="4"/>
+      <circle cx="400" cy="250" r="34" fill="#dc2626" opacity="0.9"/>
+      <circle cx="400" cy="250" r="16" fill="#fef08a"/>
+    
+  <rect width="800" height="500" fill="url(#vignette)"/>
+  <text x="760" y="458" text-anchor="end" font-family="sans-serif" font-weight="900" font-size="62" fill="#ffffff" opacity="0.16" letter-spacing="6">錬金術</text>
+  <text x="36" y="465" font-family="sans-serif" font-weight="700" font-size="18" fill="#fbbf24" opacity="0.85" letter-spacing="4">BROTHERHOOD</text>
+</svg>

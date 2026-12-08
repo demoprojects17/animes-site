@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#060312"/>
+      <stop offset="45%" stop-color="#1e103d"/>
+      <stop offset="78%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#000" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  
+      <polygon points="400,70 500,250 400,430 300,250" fill="#0f0724" stroke="#a855f7" stroke-width="4" opacity="0.9"/>
+      <path d="M400 110 L465 250 L400 390 L335 250 Z" fill="#2e1065" opacity="0.75"/>
+      <circle cx="382" cy="215" r="7" fill="#38bdf8"/>
+      <circle cx="418" cy="215" r="7" fill="#38bdf8"/>
+      <path d="M368 215 Q382 200 396 215 M404 215 Q418 200 432 215" stroke="#e0f2fe" stroke-width="2" fill="none"/>
+      <path d="M120 460 L210 290 L270 460 Z M530 460 L610 270 L690 460 Z" fill="#090418" opacity="0.9"/>
+      <path d="M60 440 Q400 360 740 440" stroke="#c084fc" stroke-width="3" fill="none" opacity="0.7"/>
+    
+  <rect width="800" height="500" fill="url(#vignette)"/>
+  <text x="760" y="458" text-anchor="end" font-family="sans-serif" font-weight="900" font-size="62" fill="#ffffff" opacity="0.16" letter-spacing="6">覚醒</text>
+  <text x="36" y="465" font-family="sans-serif" font-weight="700" font-size="18" fill="#a855f7" opacity="0.85" letter-spacing="4">ARISE</text>
+</svg>
